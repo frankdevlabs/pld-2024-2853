@@ -44,6 +44,7 @@ The repo deliberately separates three layers so that links stay stable over time
 - **[`docs/instruments/related-instruments.md`](docs/instruments/related-instruments.md)** — related law and what is not tracked here.
 - **[`docs/reporting-standard.md`](docs/reporting-standard.md)** — how the status pages are written.
 - **[`sources/README.md`](sources/README.md)** — the document register.
+- **Dutch memo** (private; needs access) — [Memo productaansprakelijkheid: stand van zaken 31 december 2026](https://claude.ai/artifact/HjwRvztQib6NZZb8hpoYeg)
 
 ---
 
