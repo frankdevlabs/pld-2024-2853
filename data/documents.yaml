@@ -1,0 +1,219 @@
+# Document register — the SINGLE source of truth for every official document on the file.
+# sources/README.md is its *rendered* table (edit this YAML, then mirror the table; never the table alone).
+#
+# Field reference:
+#   id            stable institutional id (COM-…, ST-…, WK-…, CM-…, OEIL-…, EESC-…)
+#   title         quoted descriptive title
+#   body          institution: Commission | Council | Parliament | EESC | CoR | <Member State> | …
+#   date          ISO YYYY-MM-DD
+#   limite        bool — true for Council LIMITE documents
+#   url           authoritative URL (also: celex)
+#   mirror        public copy when the authoritative URL is restricted (LIMITE)
+#   register      Council register reference
+#   national_parliament  national-parliament record hosting a LIMITE text
+#   local / local_cover / local_annex / local_init / local_add1…  committed file path(s)
+#   access        omit = fully public; else cite-only | screenshot-only | not-public |
+#                 public-released | public-via-register | public-via-journalist | public-via-national-parliament
+#   lead_source   (`>-` block, optional) credit the lead that surfaced the document when it reached the
+#                 repo via something other than its own institutional feed (e.g. a T3 Bluesky tip): who/what
+#                 flagged it, the watchlist code, the tip URL + date, one clause on why it counts as the lead
+#   leading_service / mandatory_consultees / notes   prose context (notes is a `>-` block)
+
+documents:
+  # --- The directive ---
+  - id: DIR-2024-2853
+    title: "Directive (EU) 2024/2853 — product liability directive"
+    body: Parliament and Council
+    date: 2024-10-23
+    limite: false
+    url: http://data.europa.eu/eli/dir/2024/2853/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853
+    local: sources/adopted/DIR-2024-2853_product-liability-directive_2024-10-23.pdf
+    notes: >-
+      OJ L, 2024/2853, 18 November 2024. 24 articles, 64 recitals, 1 annex. In force 8 December 2024; transposition due 9 December 2026. Text per subject in extracts/adopted/.
+  - id: COR-2026-90364
+    title: "Corrigendum to Directive (EU) 2024/2853 — start date in Article 2(1)"
+    body: Parliament and Council
+    date: 2026-05-07
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853R(01)
+    local: sources/adopted/COR-2026-90364_art2_2026-05-07.pdf
+    notes: >-
+      The only one of three corrigenda that changes the English text. List in extracts/adopted/DIR-2024-2853_corrigenda.md.
+  - id: COR-2026-90830
+    title: "Corrigendum to Directive (EU) 2024/2853 — Dutch text, open-source software"
+    body: Parliament and Council
+    date: 2026-09-29
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853R(02)
+    local: sources/adopted/COR-2026-90830_dutch-text_2026-09-29.pdf
+  - id: COR-2026-90959
+    title: "Corrigendum to Directive (EU) 2024/2853 — Swedish text"
+    body: Parliament and Council
+    date: 2026-11-11
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853R(03)
+  # --- The directive of 1985 ---
+  - id: DIR-1985-374
+    title: "Council Directive 85/374/EEC — first product liability directive"
+    body: Council
+    date: 1985-07-25
+    limite: false
+    url: http://data.europa.eu/eli/dir/1985/374/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31985L0374
+    local: sources/adopted/DIR-1985-374_product-liability-directive_1985-07-25.pdf
+    notes: >-
+      Repealed on 9 December 2026; still applies to products placed on the market before that date.
+  - id: DIR-1999-34
+    title: "Directive 1999/34/EC — agricultural products under Directive 85/374/EEC"
+    body: Parliament and Council
+    date: 1999-05-10
+    limite: false
+    url: http://data.europa.eu/eli/dir/1999/34/oj
+    celex: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31999L0034
+    local: sources/adopted/DIR-1999-34_agricultural-products_1999-05-10.pdf
+  # --- How the directive came about ---
+  - id: COM-2022-495
+    title: "COM(2022) 495 — proposal for a directive on liability for defective products"
+    body: Commission
+    date: 2022-09-28
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022PC0495
+    notes: >-
+      Interinstitutional file 2022/0302 (COD).
+  - id: CES4922-2022
+    title: "EESC opinion on the proposal"
+    body: EESC
+    date: 2023-01-25
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2022/0302(COD)
+  - id: A9-0291-2023
+    title: "A9-0291/2023 — joint report of IMCO and JURI"
+    body: Parliament
+    date: 2023-10-09
+    limite: false
+    url: https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2022/0302(COD)
+    notes: >-
+      Date of the vote in committee.
+  - id: T9-0132-2024
+    title: "T9-0132/2024 — position at first reading"
+    body: Parliament
+    date: 2024-03-12
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52024AP0132
+  # --- Guidance ---
+  - id: EC-FAQ-PLD
+    title: "Commission page on liability for defective products, with questions and answers"
+    body: Commission
+    date: 2026-12-09
+    limite: false
+    url: https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en
+    notes: >-
+      Date of the last change. Not binding.
+  # --- Court of Justice ---
+  - id: C-338-24
+    title: "C-338/24, Sanofi Pasteur — judgment on the directive of 1985"
+    body: Court of Justice
+    date: 2026-03-26
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62024CJ0338
+    local: sources/court/C-338-24_sanofi-pasteur-judgment_2026-03-26.pdf
+  - id: C-157-23
+    title: "C-157/23, Ford Italia — judgment on the directive of 1985"
+    body: Court of Justice
+    date: 2024-12-19
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62023CJ0157
+    local: sources/court/C-157-23_ford-italia-judgment_2024-12-19.pdf
+  - id: C-820-25
+    title: "C-820/25, Eurogine — question of the Oberster Gerichtshof"
+    body: Court of Justice
+    date: 2025-12-12
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62025CN0820
+    local: sources/court/C-820-25_eurogine_2025-12-12.pdf
+    notes: >-
+      Pending.
+  - id: C-582-26
+    title: "C-582/26, Eurogine II — questions of the Oberster Gerichtshof"
+    body: Court of Justice
+    date: 2026-06-01
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026CN0582
+    local: sources/court/C-582-26_eurogine-ii_2026-06-01.pdf
+    notes: >-
+      Pending.
+  - id: C-655-26
+    title: "C-655/26, AG Insurance — questions of the Cour d’appel de Douai"
+    body: Court of Justice
+    date: 2026-06-12
+    limite: false
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62026CN0655
+    local: sources/court/C-655-26_ag-insurance_2026-06-12.pdf
+    notes: >-
+      Pending.
+  # --- Netherlands ---
+  - id: KST-36906-2
+    title: "Bill 36906 — Implementatiewet richtlijn herziening productaansprakelijkheid"
+    body: Netherlands
+    date: 2026-02-18
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36906-2.html
+    local: sources/member-states/KST-36906-2_bill_2026-02-18.pdf
+  - id: KST-36906-3
+    title: "Explanatory memorandum to bill 36906, with transposition table"
+    body: Netherlands
+    date: 2026-02-18
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36906-3.html
+    local: sources/member-states/KST-36906-3_explanatory-memorandum_2026-02-18.pdf
+  - id: STCRT-2026-7337
+    title: "Advice of the Raad van State and reply of the government"
+    body: Netherlands
+    date: 2026-02-26
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stcrt-2026-7337.html
+    local: sources/member-states/STCRT-2026-7337_council-of-state_2026-02-26.pdf
+    notes: >-
+      Advice of 3 December 2025, no comments. Date of publication.
+  - id: KST-36906-5
+    title: "Report of the House committee with questions"
+    body: Netherlands
+    date: 2026-04-15
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36906-5.html
+    local: sources/member-states/KST-36906-5_report_2026-04-15.pdf
+  - id: KST-36906-6
+    title: "Reply of the government to the House committee"
+    body: Netherlands
+    date: 2026-09-03
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36906-6.html
+    local: sources/member-states/KST-36906-6_reply_2026-09-03.pdf
+  - id: KST-36906-A
+    title: "Report of the Senate committee"
+    body: Netherlands
+    date: 2026-11-03
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/kst-36906-A.html
+    local: sources/member-states/KST-36906-A_senate-report_2026-11-03.pdf
+    notes: >-
+      No questions.
+  - id: STB-2026-422
+    title: "Implementatiewet richtlijn herziening productaansprakelijkheid"
+    body: Netherlands
+    date: 2026-11-30
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2026-422.html
+    local: sources/member-states/STB-2026-422_implementatiewet_2026-11-30.pdf
+    notes: >-
+      Act of 11 November 2026. Text in extracts/transposition-nl/. Prints the second paragraph of Article 6:185 with number 1.
+  - id: STB-2026-423
+    title: "Decree on the start date of the Implementatiewet"
+    body: Netherlands
+    date: 2026-11-30
+    limite: false
+    url: https://zoek.officielebekendmakingen.nl/stb-2026-423.html
+    local: sources/member-states/STB-2026-423_inwerkingtreding_2026-11-30.pdf
+    notes: >-
+      Decree of 23 November 2026: in force 9 December 2026.

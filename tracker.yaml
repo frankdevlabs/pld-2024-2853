@@ -1,0 +1,171 @@
+# ============================================================================
+# tracker.yaml — the SINGLE source of truth for this tracker's file identity.
+#
+# This is the one place that says *which* EU file this repo follows. Everything
+# else (CLAUDE.md, README.md, STATUS.md, the skills' scope checks) reads from here.
+#
+# This tracker follows file 2022/0302 (COD) — the product liability directive,
+# adopted as Directive (EU) 2024/2853 — its national laws and court cases, with
+# the Netherlands in full.
+# The daily routine's prompt (~/law-tracker/prompt-pld.md) mirrors the watchlist
+# below: change both together.
+# ============================================================================
+
+# --- Identity ---------------------------------------------------------------
+file_id: "2022/0302 (COD)"                # interinstitutional file number + procedure type
+short_name: "Product liability directive"
+strand: "strict liability for defective products, including software and AI — who pays, for what damage, proof, time limits"
+
+# The adopted act. The repo follows its implementation (post-adoption profile).
+adopted:
+  id: "Directive (EU) 2024/2853"
+  date: "2024-10-23"                      # published OJ L, 2024/2853, 18 November 2024
+  in_force: "2024-12-08"
+  applies: "2026-12-09"                   # products placed on the market or put into service from this date
+  eli: "http://data.europa.eu/eli/dir/2024/2853/oj"
+
+proposal:
+  id: "COM(2022) 495"                     # Commission proposal id (without "final")
+  date: "2022-09-28"                      # ISO
+  celex: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52022PC0495"
+  oeil: "https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2022/0302(COD)"
+
+# The predecessor. Repealed on 9 December 2026, but still the law for older products.
+prior_act:
+  id: "Directive 85/374/EEC"
+  eli: "http://data.europa.eu/eli/dir/1985/374/oj"
+
+# The Dutch transposition. In scope in full.
+transposition_nl:
+  act: "Implementatiewet richtlijn herziening productaansprakelijkheid, Stb. 2026, 422"
+  decree: "Stb. 2026, 423"
+  bill: "36906"
+  in_force: "2026-12-09"
+  articles: "Civil Code (BW) 6:173(2), 6:184a to 6:193, 6:197, 7:24(2); Transition Act 189aa"
+
+# Files that are easy to confuse with this one and must NOT be tracked here.
+# Drives the scope-guard text in CLAUDE.md/README and the skills' scope rule.
+keep_apart:
+  - file_id: "2026/0390 (COD)"
+    note: "European Product Act, COM(2026) 1184 — product safety and market access, not compensation; tracked in the sibling repo european-product-act-2026-0390"
+  - file_id: "2022/0303 (COD)"
+    note: "AI liability directive, COM(2022) 496 — proposed on the same day, fault-based liability for AI; withdrawn in 2025. Not tracked"
+  - file_id: "2022/0272 (COD)"
+    note: "Cyber Resilience Act, Regulation (EU) 2024/2847 — security rules for digital products; tracked in the sibling repo cra-2024-2847"
+  - file_id: "2020/0361 (COD)"
+    note: "Digital Services Act, Regulation (EU) 2022/2065 — Article 8(4) refers to it for platforms; tracked in the sibling repo dsa-2022-2065"
+  - file_id: "2026/0356 (COD)"
+    note: "Digital Fairness Act, COM(2026) 1100 — cites this directive; tracked in the sibling repo digital-fairness-act-2026-0356"
+  - file_id: "Regulation (EU) 2023/988"
+    note: "General Product Safety Regulation — safety duties, recalls and market surveillance; not tracked in this family"
+
+legal_bases: ["Article 114 TFEU"]
+
+# The act itself. It gives no power for delegated or implementing acts.
+instruments:
+  - { name: "Product liability directive", celex: "2024/2853" }
+
+# The operative-text file set under extracts/. The adopted act is split by
+# subject: DIR-2024-2853_<slice>.md in extracts/adopted/.
+extract_slices:
+  - general-provisions-art1-4              # Chapter I — subject matter, scope, harmonisation, definitions
+  - damage-defect-operators-art5-8         # Chapter II — right to compensation, damage, defect, who is liable
+  - evidence-proof-exemptions-art9-11      # Chapter II — evidence, burden of proof, exemptions
+  - general-liability-art12-17             # Chapter III — several operators, contracts, time limits
+  - final-provisions-art18-24              # Chapter IV — derogation, transparency, evaluation, repeal, transposition
+  - recitals                               # all 64 recitals
+  - annex                                  # correlation table
+  - corrigenda                             # corrections published in the Official Journal
+
+# The negotiation is closed; no amending file is pending.
+co_legislators:
+  council:
+    config: "Justice and Home Affairs"
+  parliament:
+    committees_responsible: ["IMCO", "JURI"]
+    committees_opinion: []
+
+advisory_bodies: ["EESC"]
+
+# ============================================================================
+# Watchlist — the sources the daily tracker monitors. Consumed by
+# .claude/skills/resolve-tracker-issue (tracker_issues.py joins each flagged
+# source to its `affects` surfaces). IDs are stable: never reuse a retired one.
+# ============================================================================
+watchlist:
+  sources:
+    # --- Tier 1: institutional ---------------------------------------------
+    T1-01:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — every act that amends, corrects, consolidates or cites the directive"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20%3Fp%20WHERE%20%7B%20%3Ft%20owl%3AsameAs%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32024L2853%3E%20.%20%3Fw%20%3Fp%20%3Ft%20.%20%3Fw%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20FILTER%28%21STRSTARTS%28STR%28%3Fc%29%2C%227%22%29%20%26%26%20%21STRSTARTS%28STR%28%3Fc%29%2C%226%22%29%29%20OPTIONAL%7B%3Fw%20cdm%3Awork_date_document%20%3Fd%7D%20%7D%20ORDER%20BY%20%3Fc"
+      affects: [extracts/adopted/, docs/pipeline.md, docs/what-changed.md, docs/instruments/related-instruments.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        HIGHEST PRIORITY. SPARQL query on 32024L2853; returns a CSV with CELEX number, date and relation. Detection is per CELEX number: compare with seen_refs. A corrigendum, a consolidated version or a proposal that amends the directive (relation amends, corrects, proposes_to_amend or consolidates) is a hit with priority. A new act that only cites the directive (work_cites_work) is worth one line in related-instruments.md if it changes how product liability works, otherwise noise. IP numbers are resolutions of Parliament and are noise.
+    T1-02:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — court cases on the new and the old directive"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20WHERE%20%7B%20VALUES%20%3Fo%20%7B%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F32024L2853%3E%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fresource%2Fcelex%2F31985L0374%3E%20%7D%20%3Fx%20owl%3AsameAs%20%3Fo%20.%20%3Fw%20%3Fp%20%3Fx%20.%20%3Fw%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20%3Fw%20cdm%3Awork_date_document%20%3Fd%20.%20FILTER%28STRSTARTS%28STR%28%3Fc%29%2C%226%22%29%20%26%26%20%3Fd%20%3E%20%222024-06-01%22%5E%5Exsd%3Adate%29%20%7D%20ORDER%20BY%20%3Fc"
+      affects: [extracts/implementation/CJEU_cases-on-directive-85-374.md, docs/pipeline.md, docs/fault-lines.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        SPARQL query for CELEX numbers in sector 6 from June 2024 that refer to 32024L2853 or 31985L0374. A judgment (CJ), an opinion (CC) in C-820/25, C-582/26 or C-655/26, or a new question (CN) is a hit. The first case on 32024L2853 itself has priority. Cases that only mention a directive in passing, such as C-468/24, T-689/21 and T-761/21, are noise.
+    T1-03:
+      tier: T1
+      kind: institutional
+      label: "EU law database (Cellar) — national measures notified for the directive"
+      url: "https://publications.europa.eu/webapi/rdf/sparql?format=text%2Fcsv&query=PREFIX%20cdm%3A%20%3Chttp%3A%2F%2Fpublications.europa.eu%2Fontology%2Fcdm%23%3E%20SELECT%20DISTINCT%20%3Fc%20%3Fd%20WHERE%20%7B%20%3Fw%20cdm%3Aresource_legal_id_celex%20%3Fc%20.%20FILTER%28STRSTARTS%28STR%28%3Fc%29%2C%2272024L2853%22%29%29%20OPTIONAL%7B%3Fw%20cdm%3Awork_date_document%20%3Fd%7D%20%7D%20ORDER%20BY%20%3Fc"
+      affects: [docs/pipeline.md, docs/fault-lines.md, STATUS.md, README.md, docs/summary.md, TIMELINE.md]
+      notes: >-
+        SPARQL query for CELEX numbers 72024L2853*. The three letters after 72024L2853 are the country. A country that was not there before is a hit: it changes the count in the status line (10 of 27 on 31 December 2026: DEU DNK FIN HRV HUN ITA LTU NLD SVK SWE). More measures from a country already listed: one line in the log. The date in the CSV is that of the national text, not of the notification.
+    T1-04:
+      tier: T1
+      kind: institutional
+      label: "Commission — page on liability for defective products"
+      url: "https://single-market-economy.ec.europa.eu/single-market/goods/free-movement-sectors/liability-defective-products_en"
+      document_id: EC-FAQ-PLD
+      affects: [docs/pipeline.md, docs/provisions/scope-products.md, docs/provisions/defectiveness.md, docs/fault-lines.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        Questions and answers. Hash the main text without menus. The hits to wait for: the database of judgments goes live, new or changed answers, guidance, a study or consultation.
+    T1-05:
+      tier: T1
+      kind: institutional
+      label: "Commission press corner — search on the product liability directive"
+      url: "https://ec.europa.eu/commission/presscorner/api/search?text=%22defective%20products%22&language=en"
+      affects: [docs/pipeline.md, docs/fault-lines.md, STATUS.md, TIMELINE.md]
+      notes: >-
+        JSON. Detection per document reference (IP, INF, QANDA, MEX). The hit to wait for: letters of formal notice for missing transposition of Directive (EU) 2024/2853, or the monthly infringement package that names it.
+    T1-06:
+      tier: T1
+      kind: institutional
+      label: "Officiële bekendmakingen — publications with 'productaansprakelijkheid'"
+      url: "https://zoek.officielebekendmakingen.nl/rss?q=(c.product-area==%22officielepublicaties%22)and(cql.textAndIndexes=%22productaansprakelijkheid%22)&svel=Publicatiedatum&svol=Aflopend"
+      affects: [docs/netherlands.md, extracts/transposition-nl/, STATUS.md, TIMELINE.md]
+      notes: >-
+        Full-text RSS query, newest first. Many hits mention the subject in passing; open the document before filing it. Priority: a correction of Stb. 2026, 422 (the wrong number in Article 6:185), a change of the Civil Code, parliamentary questions, notices to the Commission.
+    T1-07:
+      tier: T1
+      kind: institutional
+      label: "Basiswettenbestand — versions of Book 6 of the Civil Code"
+      url: "https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0005289/manifest.xml"
+      affects: [extracts/transposition-nl/, docs/netherlands.md, TIMELINE.md]
+      notes: >-
+        XML list of versions. Detection per version date. A new version is a hit only when Articles 6:173, 6:184a to 6:193 or 6:197 differ from extracts/transposition-nl/BW_product-liability_from-2026-12-09.md; otherwise one line in the log.
+    # --- Tier 2: stakeholder / analysis -------------------------------------
+    T2-01:
+      tier: T2
+      kind: stakeholder
+      label: "Business.gov.nl — product liability"
+      url: "https://business.gov.nl/regulations/product-liability/"
+      affects: [docs/netherlands.md]
+      notes: >-
+        Government information for companies. Hash the main text. Confirm on a Tier 1 source.
+    T2-02:
+      tier: T2
+      kind: stakeholder
+      label: "Faegre Drinker — progress report per Member State"
+      url: "https://www.faegredrinker.com/en/insights/publications/2026/12/transposing-the-eu-new-product-liability-directive-a-member-state-progress-report-december-2026-update"
+      affects: [docs/pipeline.md, docs/fault-lines.md]
+      notes: >-
+        Law firm. The edition of December 2026; a new edition gets a new address: search the web for the title once a week, on Monday. A lead for countries that are not in the EU database; never a source for a legal claim.
