@@ -7,7 +7,7 @@
 | **Legal basis** | Article 114 TFEU |
 | **Applies / transposes from** | Products placed on the market or put into service from **9 December 2026**, also in the Netherlands |
 | **Latest live workstream** | **17 Member States** without a notified law, **3 court cases** pending on the old directive, the Commission's **database of judgments** not found, **0 consultations open** — [pipeline](docs/pipeline.md) · [what the act changed](docs/what-changed.md) |
-| **As of** | **31 December 2026** (= `data/tracker-state.yaml` `last_run`) |
+| **As of** | **1 January 2027** (= `data/tracker-state.yaml` `last_run`) |
 
 > Living snapshot — **not legal advice** ([`DISCLAIMER.md`](DISCLAIMER.md)). The directives are sourced from the Official Journal, Dutch law from
 > officielebekendmakingen.nl and wetten.overheid.nl, national measures from the EU law database. Extracts are working
