@@ -2,7 +2,7 @@
 #
 # Keyed by the T1-*/T2-* source ids in tracker.yaml (watchlist.sources).
 # STATUS.md's "As of" date = this file's last_run.
-last_run: 2026-12-31T16:40:45Z
+last_run: 2027-01-01T09:09:39Z
 sources:
   T1-01:
     seen_refs:
@@ -31,7 +31,7 @@ sources:
       - "52026SC1101"
       - "52026XC06013"
       - "C/2025/04689"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-02:
     seen_refs:
       - "62021TJ0689"
@@ -48,7 +48,7 @@ sources:
       - "62025CN0820"
       - "62026CN0582"
       - "62026CN0655"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-03:
     seen_refs:
       - "72024L2853DEU_202608093"
@@ -86,10 +86,10 @@ sources:
       - "72024L2853SWE_202609459"
       - "72024L2853SWE_202609469"
       - "72024L2853SWE_202609458"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-04:
-    last_seen_hash: "sha256:ea0e0adad33446e3d3fd02dc8c4201685d27fec9732c3c3105e5be544e47eb4c"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_hash: "sha256:a78202bd648dc12859614b95aae03166b95422acd3eb80680d6bad17cbe7ce83"
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-05:
     seen_refs:
       - "IP/25/2891"
@@ -112,7 +112,7 @@ sources:
       - "MEMO/18/6690"
       - "IP/18/3362"
       - "MEMO/18/3363"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-06:
     seen_refs:
       - "ah-tk-20192020-3172"
@@ -225,6 +225,7 @@ sources:
       - "kst-36239-C"
       - "kst-36239-D"
       - "kst-36800-VI"
+      - "kst-36800-VI-2"
       - "kst-36876-7"
       - "kst-36906-1"
       - "kst-36906-2"
@@ -234,6 +235,7 @@ sources:
       - "kst-36906-6"
       - "kst-36906-A"
       - "kst-37020-VI"
+      - "kst-37020-VI-2"
       - "stb-2026-422"
       - "stb-2026-423"
       - "stcrt-2020-10509"
@@ -245,7 +247,7 @@ sources:
       - "stcrt-2025-25086"
       - "stcrt-2026-35809"
       - "stcrt-2026-7337"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T1-07:
     seen_refs:
       - "1992-01-01"
@@ -386,15 +388,15 @@ sources:
       - "2026-07-18"
       - "2026-12-08"
       - "2026-12-09"
-      - "2026-12-31"
+      - "2027-01-01"
       - "9999-12-31"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
   T2-01:
-    last_seen_hash: "sha256:76c50335efe979f31b18b4941341225258ee8a0ff3d2a4800c463f5d73392f69"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_hash: "sha256:2108b17342645b99c5a9b6ebb6dcc10c716665c52f613374fe72832568ee8562"
+    last_seen_at: 2027-01-01T09:09:39Z
   T2-02:
     seen_refs:
       - "/en/insights/publications/2026/10/transposing-the-eu-new-product-liability-directive-a-member-state-progress-report-october-2026-update"
       - "/en/insights/publications/2026/6/transposing-the-eus-new-product-liability-directive-a-member-state-progress-report"
       - "https://www.faegredrinker.com/en/insights/publications/2026/12/transposing-the-eu-new-product-liability-directive-a-member-state-progress-report-december-2026-update"
-    last_seen_at: 2026-12-31T16:40:45Z
+    last_seen_at: 2027-01-01T09:09:39Z
